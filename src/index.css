@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-royal-red: #991B24;
+    --color-rich-maroon: #64151E;
+    --color-antique-gold: #C5A15A;
+    --color-warm-ivory: #FFF9F0;
+    --color-soft-cream: #F5EBDD;
+    --color-charcoal: #292421;
+    --nav-height: 80px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-warm-ivory text-charcoal font-body;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  img {
+    @apply select-none;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  input, textarea, select {
+    @apply outline-none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F5EBDD;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C5A15A;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A8864A;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* ===================== BUTTONS ===================== */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 
+           bg-royal-red text-warm-ivory font-body font-medium tracking-widest 
+           text-xs uppercase transition-all duration-300 ease-luxury
+           hover:bg-rich-maroon hover:shadow-luxury active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5
+           border border-charcoal text-charcoal font-body font-medium tracking-widest
+           text-xs uppercase transition-all duration-300 ease-luxury
+           hover:bg-charcoal hover:text-warm-ivory active:scale-[0.98];
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5
+           bg-antique-gold text-charcoal font-body font-medium tracking-widest
+           text-xs uppercase transition-all duration-300 ease-luxury
+           hover:bg-gold-dark hover:text-warm-ivory active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           text-charcoal font-body font-medium tracking-widest
+           text-xs uppercase transition-all duration-300 ease-luxury
+           hover:text-royal-red;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5
+           border border-antique-gold text-antique-gold font-body font-medium tracking-widest
+           text-xs uppercase transition-all duration-300 ease-luxury
+           hover:bg-antique-gold hover:text-charcoal active:scale-[0.98];
+  }
+
+  /* ===================== CARDS ===================== */
+  .product-card {
+    @apply group relative bg-white overflow-hidden transition-all duration-500;
+  }
+
+  .product-card:hover .product-image {
+    @apply scale-105;
+  }
+
+  .product-image {
+    @apply w-full h-full object-cover transition-transform duration-700 ease-luxury;
+  }
+
+  .collection-card {
+    @apply group relative overflow-hidden;
+  }
+
+  /* ===================== TYPOGRAPHY ===================== */
+  .heading-display {
+    @apply font-heading text-display-lg font-light tracking-tight text-charcoal;
+  }
+
+  .heading-section {
+    @apply font-heading text-3xl sm:text-4xl font-light tracking-wider uppercase text-charcoal;
+  }
+
+  .heading-product {
+    @apply font-heading text-2xl font-medium text-charcoal;
+  }
+
+  .text-label {
+    @apply font-body text-xs font-medium tracking-widest uppercase text-antique-gold;
+  }
+
+  .text-price {
+    @apply font-body text-lg font-semibold text-charcoal;
+  }
+
+  .text-price-original {
+    @apply font-body text-sm text-charcoal/50 line-through;
+  }
+
+  /* ===================== GOLD ORNAMENT ===================== */
+  .gold-line {
+    @apply block h-px bg-antique-gold;
+  }
+
+  .ornamental-divider {
+    @apply flex items-center gap-4;
+  }
+
+  .ornamental-divider::before,
+  .ornamental-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-antique-gold/40;
+  }
+
+  /* ===================== FORMS ===================== */
+  .form-input {
+    @apply w-full px-4 py-3 border border-charcoal/20 bg-transparent
+           font-body text-sm text-charcoal placeholder-charcoal/40
+           transition-all duration-200 focus:border-antique-gold focus:ring-0;
+  }
+
+  .form-label {
+    @apply block font-body text-xs font-medium tracking-wider uppercase text-charcoal/70 mb-2;
+  }
+
+  /* ===================== BADGES ===================== */
+  .badge-new {
+    @apply inline-block px-2 py-0.5 bg-royal-red text-warm-ivory text-xs font-medium tracking-wider uppercase;
+  }
+
+  .badge-bestseller {
+    @apply inline-block px-2 py-0.5 bg-antique-gold text-charcoal text-xs font-medium tracking-wider uppercase;
+  }
+
+  .badge-sale {
+    @apply inline-block px-2 py-0.5 bg-charcoal text-warm-ivory text-xs font-medium tracking-wider uppercase;
+  }
+
+  /* ===================== LAYOUT ===================== */
+  .container-luxury {
+    @apply max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  /* ===================== SKELETON ===================== */
+  .skeleton {
+    @apply bg-gradient-to-r from-soft-cream via-warm-ivory to-soft-cream bg-[length:200%_100%];
+    animation: skeleton-shimmer 1.5s infinite;
+  }
+
+  @keyframes skeleton-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ===================== OVERLAY ===================== */
+  .overlay-gradient {
+    background: linear-gradient(to top, rgba(41, 36, 33, 0.7) 0%, rgba(41, 36, 33, 0) 60%);
+  }
+
+  /* ===================== NAV ===================== */
+  .nav-link {
+    @apply font-body text-sm font-medium tracking-wider uppercase 
+           text-charcoal/80 transition-all duration-300 relative
+           hover:text-royal-red;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-px bg-antique-gold
+           transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .nav-link.active {
+    @apply text-royal-red;
+  }
+
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  /* ===================== TOAST ===================== */
+  .toast {
+    @apply fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-4 
+           bg-charcoal text-warm-ivory shadow-luxury max-w-sm text-sm font-body;
+  }
+
+  /* ===================== ADMIN ===================== */
+  .admin-sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium
+           text-warm-ivory/70 transition-all duration-200
+           hover:text-warm-ivory hover:bg-white/10 rounded-lg;
+  }
+
+  .admin-sidebar-link.active {
+    @apply text-warm-ivory bg-antique-gold/20 border-l-2 border-antique-gold;
+  }
+
+  .admin-card {
+    @apply bg-white p-6 shadow-card border border-soft-cream;
+  }
+
+  .admin-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold tracking-wider uppercase 
+           text-charcoal/60 bg-soft-cream border-b border-soft-cream;
+  }
+
+  .admin-table td {
+    @apply px-4 py-4 text-sm text-charcoal border-b border-soft-cream/50;
+  }
+
+  /* ===================== MOBILE IMPROVEMENTS ===================== */
+  @media (max-width: 640px) {
+    .container-luxury {
+      @apply px-4;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .clip-hero {
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  }
+
+  .backdrop-luxury {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-shadow-luxury {
+    text-shadow: 0 2px 20px rgba(41, 36, 33, 0.3);
+  }
+}
